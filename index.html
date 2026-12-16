@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakistan Developer Toolkit: CNIC, mobile, IBAN, PKR amount and WhatsApp tools</title>
+  <meta name="description" content="Validate CNICs, mobile numbers and IBANs, write rupee amounts in words for cheques, build WhatsApp links and clean whole lists. Free, open source, runs entirely in your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/pk-dev-toolkit/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('pkdt-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16.2c.7-1.3 1.8-2 3-2s2.3.7 3 2M14.5 10h3.5M14.5 13.5h3.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4-8-8-4L21 3Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#tools">Skip to the tools</a>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Pakistan Developer Toolkit, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">PK Dev Toolkit <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/pk-dev-toolkit" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Pakistan Developer Toolkit</p>
+      <h1 id="hero-title">Everyday Pakistani data, <span class="accent">cleaned up in your browser</span></h1>
+      <p class="lede">
+        Validate CNICs, mobile numbers and IBANs, write rupee amounts in words for cheques,
+        build WhatsApp chat links and clean whole lists at once. Nothing you type leaves this page.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No data leaves your browser</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Open source, MIT</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="tools" aria-label="Tools" tabindex="-1">
+      <div class="tablist" role="tablist" aria-label="Choose a tool">
+        <button class="tab" role="tab" type="button" id="tab-cnic" aria-controls="panel-cnic" aria-selected="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-id"/></svg><span class="tab-label">CNIC</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-mobile" aria-controls="panel-mobile" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="tab-label">Mobile</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-iban" aria-controls="panel-iban" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg><span class="tab-label">IBAN</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-amount" aria-controls="panel-amount" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg><span class="tab-label">Amount</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-whatsapp" aria-controls="panel-whatsapp" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="tab-label">WhatsApp</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-bulk" aria-controls="panel-bulk" aria-selected="false" tabindex="-1">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="tab-label">Bulk</span>
+        </button>
+      </div>
+
+      <div class="panels">
+        <section class="panel" id="panel-cnic" role="tabpanel" aria-labelledby="tab-cnic" tabindex="0">
+          <div class="panel-head">
+            <div>
+              <h2>CNIC validator and formatter</h2>
+              <p>Checks the 13-digit NADRA format, adds the dashes and reads the gender digit.</p>
+            </div>
+          </div>
+          <!-- cnic body -->
+        </section>
+
+        <section class="panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Mobile number normaliser</h2>
+              <p>Accepts a Pakistani mobile number however it was typed and gives it back in E.164, local and international form.</p>
+            </div>
+          </div>
+          <!-- mobile body -->
+        </section>
+
+        <section class="panel" id="panel-iban" role="tabpanel" aria-labelledby="tab-iban" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>IBAN validator</h2>
+              <p>Checks the shape of a Pakistani IBAN and its ISO 13616 mod-97 check digits, then shows the bank code and a grouped format.</p>
+            </div>
+          </div>
+          <!-- iban body -->
+        </section>
+
+        <section class="panel" id="panel-amount" role="tabpanel" aria-labelledby="tab-amount" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Rupee amount formatter</h2>
+              <p>South Asian digit grouping, Lac and Crore short form, and the amount in words for cheques. Exact decimal maths, so no rounding surprises.</p>
+            </div>
+          </div>
+          <!-- amount body -->
+        </section>
+
+        <section class="panel" id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>WhatsApp link generator</h2>
+              <p>Builds a wa.me click-to-chat link with a pre-filled message, for buttons, bios, invoices and QR codes.</p>
+            </div>
+          </div>
+          <!-- whatsapp body -->
+        </section>
+
+        <section class="panel" id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Bulk cleaner</h2>
+              <p>Paste a list of mobile numbers or CNICs, one per line or comma separated, and download a cleaned CSV.</p>
+            </div>
+          </div>
+          <!-- bulk body -->
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Everything runs in your browser. No data leaves this page, nothing is stored on a server and there is no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/pk-dev-toolkit">Source on GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
