@@ -1,0 +1,34 @@
+{
+  "name": "pk-dev-toolkit",
+  "version": "1.0.0",
+  "description": "Validate CNICs, mobile numbers and IBANs, format rupee amounts for cheques, build WhatsApp links and clean bulk lists. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "pakistan",
+    "cnic",
+    "iban",
+    "mobile",
+    "pkr",
+    "rupee",
+    "whatsapp",
+    "validator"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/pk-dev-toolkit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/pk-dev-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/pk-dev-toolkit/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
