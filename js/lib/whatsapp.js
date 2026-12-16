@@ -1,0 +1,68 @@
+import { normalizeMobile, stripSeparators } from './mobile.js';
+import { toInputString, trim } from './text.js';
+
+/** E.164 allows at most 15 digits including the country code. */
+const INTERNATIONAL = /^(?:\+|00)([1-9]\d{6,14})$/;
+
+/**
+ * @typedef {object} WhatsAppLink
+ * @property {boolean} ok
+ * @property {string | null} url      https://wa.me/923001234567?text=...
+ * @property {string | null} digits   Number as used by wa.me, without + or 00
+ * @property {'pakistan' | 'international' | 'none' | null} kind
+ * @property {string | null} reason   Why no link could be built
+ */
+
+/**
+ * Builds a WhatsApp click-to-chat link.
+ *
+ * - Pakistani mobiles in any common form become 92XXXXXXXXXX.
+ * - Other countries work when written with + or 00 and the country code.
+ * - An empty number gives a share link (https://wa.me/?text=...), which
+ *   lets the sender pick the chat.
+ *
+ * The message is encoded with encodeURIComponent, so spaces become %20,
+ * new lines %0A and emoji are UTF-8 encoded.
+ *
+ * @param {{ phone?: unknown, message?: unknown }} input
+ * @returns {WhatsAppLink}
+ */
+export function buildWhatsAppLink({ phone = '', message = '' } = {}) {
+  const number = trim(toInputString(phone) ?? '');
+  const text = typeof message === 'string' ? message : '';
+  const query = text.trim() === '' ? '' : `?text=${encodeURIComponent(text)}`;
+
+  if (number === '') {
+    if (query === '') {
+      return fail('Enter a phone number, a message, or both.');
+    }
+
+    return { ok: true, url: `https://wa.me/${query}`, digits: null, kind: 'none', reason: null };
+  }
+
+  const pakistani = normalizeMobile(number);
+
+  if (pakistani !== null) {
+    const digits = pakistani.slice(1);
+    return { ok: true, url: `https://wa.me/${digits}${query}`, digits, kind: 'pakistan', reason: null };
+  }
+
+  const international = INTERNATIONAL.exec(stripSeparators(number));
+
+  if (international !== null && !international[1].startsWith('92')) {
+    const digits = international[1];
+    return { ok: true, url: `https://wa.me/${digits}${query}`, digits, kind: 'international', reason: null };
+  }
+
+  return fail(
+    'Enter a Pakistani mobile (0300-1234567) or another country\'s number starting with + or 00 and its country code.',
+  );
+}
+
+/**
+ * @param {string} reason
+ * @returns {WhatsAppLink}
+ */
+function fail(reason) {
+  return { ok: false, url: null, digits: null, kind: null, reason };
+}
