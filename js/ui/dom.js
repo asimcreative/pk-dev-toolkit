@@ -209,10 +209,12 @@ export function renderEmpty(container, iconName, text) {
  * @param {{ ok: boolean, title: string, message?: string | null, facts?: Fact[], extra?: Node | null }} result
  */
 export function renderResult(container, { ok, title, message = null, facts = [], extra = null }) {
-  container.replaceChildren(
+  const children = [
     el('p', { class: `status ${ok ? 'status-ok' : 'status-bad'}` }, icon(ok ? 'check' : 'x'), title),
     message ? el('p', { class: 'result-message', text: message }) : null,
     facts.length ? factList(facts) : null,
     extra,
-  );
+  ];
+
+  container.replaceChildren(...children.filter((child) => child !== null));
 }

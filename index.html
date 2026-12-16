@@ -118,8 +118,29 @@
               <h2>CNIC validator and formatter</h2>
               <p>Checks the 13-digit NADRA format, adds the dashes and reads the gender digit.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="cnic"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- cnic body -->
+          <div class="panel-body">
+            <div>
+              <div class="field">
+                <label for="cnic-input">CNIC number</label>
+                <input class="input input-lg mono" id="cnic-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="40" placeholder="35202-1234567-1" aria-describedby="cnic-hint">
+                <p class="hint" id="cnic-hint">With or without dashes. Spaces around the number are ignored.</p>
+              </div>
+              <details class="rule">
+                <summary>Validation rule</summary>
+                <div>
+                  The trimmed input must match this pattern, so dashes are either in both places or in neither:
+                  <code>^[1-9]\d{4}(-?)\d{7}\1\d$</code>
+                  The last digit is odd for men and even for women.
+                </div>
+              </details>
+            </div>
+            <div>
+              <div class="result" id="cnic-result"></div>
+              <p class="sr-only" id="cnic-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
 
         <section class="panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" tabindex="0" hidden>
@@ -128,8 +149,29 @@
               <h2>Mobile number normaliser</h2>
               <p>Accepts a Pakistani mobile number however it was typed and gives it back in E.164, local and international form.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="mobile"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- mobile body -->
+          <div class="panel-body">
+            <div>
+              <div class="field">
+                <label for="mobile-input">Mobile number</label>
+                <input class="input input-lg mono" id="mobile-input" type="tel" inputmode="tel" autocomplete="off" spellcheck="false" maxlength="40" placeholder="0300-1234567" aria-describedby="mobile-hint">
+                <p class="hint" id="mobile-hint">Try 03001234567, 0300 1234567, +92 300 1234567, 923001234567 or 00923001234567.</p>
+              </div>
+              <details class="rule">
+                <summary>Validation rule</summary>
+                <div>
+                  Spaces, dashes, brackets and dots are removed, then the rest must match:
+                  <code>^(?:\+92|0092|92|0)(3\d{9})$</code>
+                  The result is <span class="mono">+92</span> followed by the captured ten digits.
+                </div>
+              </details>
+            </div>
+            <div>
+              <div class="result" id="mobile-result"></div>
+              <p class="sr-only" id="mobile-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
 
         <section class="panel" id="panel-iban" role="tabpanel" aria-labelledby="tab-iban" tabindex="0" hidden>
@@ -138,8 +180,31 @@
               <h2>IBAN validator</h2>
               <p>Checks the shape of a Pakistani IBAN and its ISO 13616 mod-97 check digits, then shows the bank code and a grouped format.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="iban"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- iban body -->
+          <div class="panel-body">
+            <div>
+              <div class="field">
+                <label for="iban-input">IBAN</label>
+                <input class="input input-lg mono" id="iban-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="PK36 SCBL 0000 0011 2345 6702" aria-describedby="iban-hint">
+                <p class="hint" id="iban-hint">Spaces and lowercase letters are fine.</p>
+              </div>
+              <details class="rule">
+                <summary>Validation rule</summary>
+                <div>
+                  After removing spaces and uppercasing, the IBAN must match
+                  <code>^PK\d{2}[A-Z]{4}\d{16}$</code>
+                  and pass the ISO 13616 check: move the first four characters to the end, replace letters with numbers
+                  (A = 10 ... Z = 35) and the remainder after dividing by 97 must be 1.
+                  Bank names come from a short built-in list of common banks; a code that is not listed can still be valid.
+                </div>
+              </details>
+            </div>
+            <div>
+              <div class="result" id="iban-result"></div>
+              <p class="sr-only" id="iban-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
 
         <section class="panel" id="panel-amount" role="tabpanel" aria-labelledby="tab-amount" tabindex="0" hidden>
