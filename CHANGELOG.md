@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- CNIC validator and formatter with the gender digit.
+- Mobile number normaliser with E.164, local and international output.
+- IBAN validator with the ISO 13616 mod-97 check, bank code, common bank names and grouped format.
+- Rupee amount formatter: South Asian grouping, Lac/Crore short form, amount in words and cheque wording, using exact decimal arithmetic.
+- WhatsApp click-to-chat link generator with a copyable HTML button and a chat-style preview.
+- Bulk cleaner for lists of mobile numbers and CNICs with duplicate detection and CSV download.
+- Dark and light themes, keyboard-accessible tabs, live result announcements and reduced-motion support.
+- Unit tests for all logic modules using `node:test`.
