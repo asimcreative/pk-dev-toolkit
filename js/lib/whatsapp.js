@@ -66,3 +66,29 @@ export function buildWhatsAppLink({ phone = '', message = '' } = {}) {
 function fail(reason) {
   return { ok: false, url: null, digits: null, kind: null, reason };
 }
+
+/**
+ * Escapes text for use inside HTML text or a double-quoted attribute.
+ *
+ * @param {string} value
+ * @returns {string}
+ */
+export function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * A ready-to-paste HTML link for a website or email signature.
+ *
+ * @param {string} url
+ * @param {string} [label]
+ * @returns {string}
+ */
+export function whatsAppAnchor(url, label = 'Chat on WhatsApp') {
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+}

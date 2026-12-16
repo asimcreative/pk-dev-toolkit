@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildWhatsAppLink } from '../js/lib/whatsapp.js';
+import { buildWhatsAppLink, escapeHtml, whatsAppAnchor } from '../js/lib/whatsapp.js';
 
 test('Pakistani mobiles become 92 digits', () => {
   for (const phone of ['0300-1234567', '+92 300 1234567', '00923001234567', '923001234567']) {
@@ -63,4 +63,16 @@ test('no number gives a share link; nothing at all is an error', () => {
   });
   assert.equal(buildWhatsAppLink({}).ok, false);
   assert.equal(buildWhatsAppLink().ok, false);
+});
+
+test('escapeHtml and whatsAppAnchor produce safe HTML', () => {
+  assert.equal(escapeHtml(`<b>"Tom" & 'Jerry'</b>`), '&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;');
+  assert.equal(
+    whatsAppAnchor('https://wa.me/923001234567?text=Hi'),
+    '<a href="https://wa.me/923001234567?text=Hi" target="_blank" rel="noopener">Chat on WhatsApp</a>',
+  );
+  assert.equal(
+    whatsAppAnchor('https://wa.me/?a=1&b=2', 'Ask <us>'),
+    '<a href="https://wa.me/?a=1&amp;b=2" target="_blank" rel="noopener">Ask &lt;us&gt;</a>',
+  );
 });
