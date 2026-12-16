@@ -47,7 +47,7 @@
   --border-strong: rgba(3, 40, 30, 0.2);
   --text: #0b1a16;
   --text-muted: #4a5f58;
-  --text-faint: #6b7f78;
+  --text-faint: #5c7069;
   --accent: #00a67d;
   --accent-strong: #00a67d;
   --accent-ink: #007a5c;
@@ -79,7 +79,7 @@
     --border-strong: rgba(3, 40, 30, 0.2);
     --text: #0b1a16;
     --text-muted: #4a5f58;
-    --text-faint: #6b7f78;
+    --text-faint: #5c7069;
     --accent: #00a67d;
     --accent-strong: #00a67d;
     --accent-ink: #007a5c;
@@ -1129,7 +1129,8 @@ fieldset {
   color: var(--ok);
 }
 
-.file-banner {
+.file-banner,
+.noscript-banner {
   padding: 12px 16px;
   background: var(--warn);
   color: #1d1300;
