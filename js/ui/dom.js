@@ -165,7 +165,7 @@ export function copyButton(label, getText) {
  * @typedef {object} Fact
  * @property {string} label
  * @property {string} value
- * @property {'mono' | 'prose' | 'plain'} [style]
+ * @property {'mono' | 'code' | 'prose' | 'plain'} [style]
  * @property {boolean} [copy]  Defaults to true.
  */
 
@@ -206,12 +206,13 @@ export function renderEmpty(container, iconName, text) {
  * Valid / invalid badge plus optional message and facts.
  *
  * @param {HTMLElement} container
- * @param {{ ok: boolean, title: string, message?: string | null, facts?: Fact[], extra?: Node | null }} result
+ * @param {{ ok: boolean, title: string, message?: string | null, facts?: Fact[], lead?: Node | null, extra?: Node | null }} result
  */
-export function renderResult(container, { ok, title, message = null, facts = [], extra = null }) {
+export function renderResult(container, { ok, title, message = null, facts = [], lead = null, extra = null }) {
   const children = [
     el('p', { class: `status ${ok ? 'status-ok' : 'status-bad'}` }, icon(ok ? 'check' : 'x'), title),
     message ? el('p', { class: 'result-message', text: message }) : null,
+    lead,
     facts.length ? factList(facts) : null,
     extra,
   ];

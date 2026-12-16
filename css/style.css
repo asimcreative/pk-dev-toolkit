@@ -875,6 +875,14 @@ fieldset {
   font-size: 1rem;
 }
 
+.fact dd.code {
+  max-height: 9em;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .fact dd.prose {
   font-size: 0.98rem;
   line-height: 1.5;
@@ -1258,4 +1266,122 @@ fieldset {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+}
+
+/* ---------- WhatsApp ---------- */
+
+.optional {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label-row label {
+  margin-bottom: 8px;
+}
+
+.counter {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wa-actions {
+  margin-top: 16px;
+}
+
+.wa-preview {
+  margin: 16px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--wa-bg);
+}
+
+.wa-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--wa-bg) 70%, var(--wa-bubble));
+  color: var(--wa-text);
+  font-weight: 600;
+}
+
+.wa-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--wa-bubble);
+  color: var(--wa-text);
+}
+
+.wa-avatar .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.wa-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wa-chat {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 96px;
+  padding: 16px 14px;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--wa-text) 7%, transparent) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.wa-bubble {
+  position: relative;
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 7px 10px 6px;
+  border-radius: 10px 0 10px 10px;
+  background: var(--wa-bubble);
+  color: var(--wa-text);
+  font-size: 0.93rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.wa-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wa-meta {
+  float: right;
+  margin: 6px 0 -4px 12px;
+  color: var(--wa-meta);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.wa-empty {
+  align-self: center;
+  margin: 0 auto;
+  color: var(--wa-meta);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.wa-preview .cheque-caption {
+  margin: 0;
+  padding: 8px 14px 10px;
+  color: var(--wa-meta);
 }

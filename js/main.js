@@ -2,6 +2,7 @@ import { initAmount } from './ui/amount.js';
 import { initTabs } from './ui/tabs.js';
 import { initTheme } from './ui/theme.js';
 import { initCnic, initIban, initMobile } from './ui/validators.js';
+import { initWhatsApp } from './ui/whatsapp.js';
 
 initTheme(/** @type {HTMLButtonElement | null} */ (document.getElementById('theme-toggle')));
 
@@ -12,3 +13,4 @@ initCnic();
 initMobile();
 initIban();
 initAmount();
+initWhatsApp();

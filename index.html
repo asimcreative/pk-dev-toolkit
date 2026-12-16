@@ -272,8 +272,29 @@
               <h2>WhatsApp link generator</h2>
               <p>Builds a wa.me click-to-chat link with a pre-filled message, for buttons, bios, invoices and QR codes.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- whatsapp body -->
+          <div class="panel-body">
+            <div>
+              <div class="field">
+                <label for="wa-phone">Phone number <span class="optional">(optional)</span></label>
+                <input class="input mono" id="wa-phone" type="tel" inputmode="tel" autocomplete="off" spellcheck="false" maxlength="40" placeholder="0300-1234567" aria-describedby="wa-phone-hint">
+                <p class="hint" id="wa-phone-hint">Pakistani mobiles in any format. Other countries: start with + or 00. Leave empty for a share link that lets the sender pick the chat.</p>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="wa-message">Message</label>
+                  <span class="counter" id="wa-count" aria-live="off">0 characters</span>
+                </div>
+                <textarea class="textarea" id="wa-message" rows="5" maxlength="2000" placeholder="Assalam o Alaikum! I would like to know more about your services." aria-describedby="wa-message-hint"></textarea>
+                <p class="hint" id="wa-message-hint">Line breaks, Urdu text and emoji are encoded for you.</p>
+              </div>
+            </div>
+            <div>
+              <div class="result" id="wa-result"></div>
+              <p class="sr-only" id="wa-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
 
         <section class="panel" id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" tabindex="0" hidden>
