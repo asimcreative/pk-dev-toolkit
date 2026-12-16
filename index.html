@@ -213,8 +213,57 @@
               <h2>Rupee amount formatter</h2>
               <p>South Asian digit grouping, Lac and Crore short form, and the amount in words for cheques. Exact decimal maths, so no rounding surprises.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="amount"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- amount body -->
+          <div class="panel-body">
+            <div>
+              <div class="field">
+                <label for="amount-input">Amount in rupees</label>
+                <input class="input input-lg mono" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="40" placeholder="12345678.50" aria-describedby="amount-hint">
+                <p class="hint" id="amount-hint">Commas, spaces and a leading Rs. or PKR are ignored. Paisa are rounded to two digits, half away from zero.</p>
+              </div>
+              <fieldset class="field">
+                <legend>Currency prefix</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="amount-symbol" value="" checked><span>None</span></label>
+                  <label><input type="radio" name="amount-symbol" value="Rs."><span>Rs.</span></label>
+                  <label><input type="radio" name="amount-symbol" value="PKR"><span>PKR</span></label>
+                  <label><input type="radio" name="amount-symbol" value="&#8360;"><span>&#8360;</span></label>
+                </div>
+              </fieldset>
+              <div class="grid-2">
+                <fieldset class="field">
+                  <legend>Decimals</legend>
+                  <div class="segmented">
+                    <label><input type="radio" name="amount-decimals" value="2" checked><span>2</span></label>
+                    <label><input type="radio" name="amount-decimals" value="0"><span>0</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="field">
+                  <legend>Spell 1,00,000 as</legend>
+                  <div class="segmented">
+                    <label><input type="radio" name="amount-lakh" value="Lakh" checked><span>Lakh</span></label>
+                    <label><input type="radio" name="amount-lakh" value="Lac"><span>Lac</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="field">
+                <label class="check"><input type="checkbox" id="amount-parens"> Show negative amounts in brackets</label>
+              </div>
+              <details class="rule">
+                <summary>How the words are built</summary>
+                <div>
+                  Digits are grouped from the right as hundreds, then Thousand, Lakh and Crore (two digits each); anything
+                  above that is a count of Arab. There is no "and" inside the number; "and" only joins rupees and paisa.
+                  All maths is done on the decimal digits as text, so 2.675 rounds to 2.68 and 0.1 + 0.2 is never 0.30000000000000004.
+                </div>
+              </details>
+            </div>
+            <div>
+              <div class="result" id="amount-result"></div>
+              <p class="sr-only" id="amount-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
 
         <section class="panel" id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" tabindex="0" hidden>

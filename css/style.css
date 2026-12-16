@@ -545,8 +545,14 @@ p {
 
 /* ---------- Forms ---------- */
 
-.field + .field {
+.field + .field,
+.field + .grid-2,
+.grid-2 + .field {
   margin-top: 18px;
+}
+
+.grid-2 > .field + .field {
+  margin-top: 0;
 }
 
 .field label,
@@ -1179,5 +1185,77 @@ fieldset {
 
   body::before {
     display: none;
+  }
+}
+
+/* ---------- Cheque preview ---------- */
+
+.cheque {
+  margin: 16px 0 0;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 10px, var(--accent-soft) 10px 11px),
+    var(--bg-elev);
+}
+
+.cheque-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cheque-line {
+  flex: 1;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.cheque-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.cheque-words {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.cheque-figure {
+  padding: 6px 10px;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cheque-caption {
+  margin-top: 10px;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .cheque-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cheque-figure {
+    justify-self: end;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

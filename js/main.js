@@ -1,3 +1,4 @@
+import { initAmount } from './ui/amount.js';
 import { initTabs } from './ui/tabs.js';
 import { initTheme } from './ui/theme.js';
 import { initCnic, initIban, initMobile } from './ui/validators.js';
@@ -10,3 +11,4 @@ if (tablist) initTabs(/** @type {HTMLElement} */ (tablist));
 initCnic();
 initMobile();
 initIban();
+initAmount();
