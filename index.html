@@ -303,8 +303,47 @@
               <h2>Bulk cleaner</h2>
               <p>Paste a list of mobile numbers or CNICs, one per line or comma separated, and download a cleaned CSV.</p>
             </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-example="bulk"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
           </div>
-          <!-- bulk body -->
+          <div class="panel-body panel-body-bulk">
+            <div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="bulk-input">List to clean</label>
+                  <span class="counter" id="bulk-count">0 entries</span>
+                </div>
+                <textarea class="textarea mono" id="bulk-input" rows="10" spellcheck="false" autocomplete="off" placeholder="0300-1234567&#10;+92 321 7654321&#10;35202-1234567-1&#10;4210112345678" aria-describedby="bulk-hint"></textarea>
+                <p class="hint" id="bulk-hint">One entry per line. Commas, semicolons, tabs and pipes also separate entries, so a spreadsheet column or a CSV row works. Up to 50,000 entries.</p>
+              </div>
+              <fieldset class="field">
+                <legend>Treat entries as</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="bulk-mode" value="auto" checked><span>Auto-detect</span></label>
+                  <label><input type="radio" name="bulk-mode" value="mobile"><span>Mobile</span></label>
+                  <label><input type="radio" name="bulk-mode" value="cnic"><span>CNIC</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field">
+                <legend>Mobile output format</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="bulk-format" value="e164" checked><span>+923001234567</span></label>
+                  <label><input type="radio" name="bulk-format" value="local"><span>0300-1234567</span></label>
+                  <label><input type="radio" name="bulk-format" value="international"><span>+92 300 1234567</span></label>
+                </div>
+              </fieldset>
+              <div class="field stack">
+                <label class="check"><input type="checkbox" id="bulk-dedupe" checked> Leave duplicates out of the CSV</label>
+                <label class="check"><input type="checkbox" id="bulk-invalid" checked> Include invalid entries in the CSV</label>
+              </div>
+              <div class="field row">
+                <button class="btn btn-ghost btn-sm" type="button" id="bulk-clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear</button>
+              </div>
+            </div>
+            <div>
+              <div class="result" id="bulk-result"></div>
+              <p class="sr-only" id="bulk-status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
         </section>
       </div>
     </section>

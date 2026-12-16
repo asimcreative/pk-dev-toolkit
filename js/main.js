@@ -1,4 +1,5 @@
 import { initAmount } from './ui/amount.js';
+import { initBulk } from './ui/bulk.js';
 import { initTabs } from './ui/tabs.js';
 import { initTheme } from './ui/theme.js';
 import { initCnic, initIban, initMobile } from './ui/validators.js';
@@ -14,3 +15,4 @@ initMobile();
 initIban();
 initAmount();
 initWhatsApp();
+initBulk();
