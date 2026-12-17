@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pakistan Developer Toolkit: CNIC, mobile, IBAN, PKR amount and WhatsApp tools</title>
-  <meta name="description" content="Validate CNICs, mobile numbers and IBANs, write rupee amounts in words for cheques, build WhatsApp links and clean whole lists. Free, open source, runs entirely in your browser.">
+  <title>Pakistan CNIC Validator, IBAN Checker and Rupees in Words</title>
+  <meta name="description" content="Free Pakistan developer tools: CNIC validator, mobile number formatter, IBAN checker, rupee amount in words for cheques, WhatsApp links. Runs in your browser.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://asimcreative.github.io/pk-dev-toolkit/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pakistan Developer Toolkit">
-  <meta property="og:title" content="Pakistan Developer Toolkit">
+  <meta property="og:title" content="Pakistan Developer Toolkit: CNIC, mobile, IBAN and rupees in words">
   <meta property="og:description" content="CNIC, mobile and IBAN validation, rupee amounts in words, WhatsApp links and bulk CSV cleaning. Runs entirely in your browser.">
   <meta property="og:url" content="https://asimcreative.github.io/pk-dev-toolkit/">
   <meta property="og:image" content="https://asimcreative.github.io/pk-dev-toolkit/assets/og-image.png">
@@ -20,7 +20,84 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pakistan Developer Toolkit: CNIC, mobile, IBAN, rupees in words, WhatsApp links and bulk CSV">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pakistan Developer Toolkit: CNIC, mobile, IBAN and rupees in words">
+  <meta name="twitter:description" content="CNIC, mobile and IBAN validation, rupee amounts in words, WhatsApp links and bulk CSV cleaning. Runs in your browser.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/pk-dev-toolkit/assets/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pakistan Developer Toolkit",
+    "alternateName": "CNIC validator, IBAN checker and rupees in words",
+    "url": "https://asimcreative.github.io/pk-dev-toolkit/",
+    "description": "Free, open-source browser tools for Pakistani data: CNIC validation and formatting, mobile number normalising, IBAN mod-97 validation, rupee amounts in words for cheques, WhatsApp chat links and bulk list cleaning to CSV.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "image": "https://asimcreative.github.io/pk-dev-toolkit/assets/og-image.png",
+    "codeRepository": "https://github.com/asimcreative/pk-dev-toolkit",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I check if a CNIC number is valid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste it into the CNIC tool. A CNIC has 13 digits in the form XXXXX-XXXXXXX-X, with dashes in both places or neither, and the last digit is odd for men and even for women. This checks the format only; it cannot confirm that NADRA issued the number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the correct format for a Pakistani mobile number?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Mobile tool accepts 03001234567, 0300-1234567, +92 300 1234567, 923001234567 and 00923001234567, and returns E.164 (+923001234567), local (0300-1234567) and international forms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I validate a Pakistani IBAN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Pakistani IBAN is PK, two check digits, a four-letter bank code and 16 digits, 24 characters in all. The IBAN tool runs the ISO 13616 mod-97 check, so a single mistyped character is caught, and shows the bank name for common banks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I write a rupee amount in words for a cheque?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Type the amount in the Amount tool. It writes the words with Thousand, Lakh, Crore and Arab, for example \"Rupees One Lakh Twenty-Five Thousand and Fifty Paisa Only\" for 125000.50, with Pakistani grouping and a cheque preview."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe, and is the toolkit free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and open source under the MIT License, and nothing you type is sent anywhere: there is no server, no analytics, no cookies and no external requests."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Apply the saved or system theme before first paint to avoid a flash.
@@ -91,10 +168,10 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Pakistan Developer Toolkit</p>
-      <h1 id="hero-title">Everyday Pakistani data, <span class="accent">cleaned up in your browser</span></h1>
+      <h1 id="hero-title">Pakistan CNIC validator, IBAN checker <span class="accent">and rupees in words</span></h1>
       <p class="lede">
-        Validate CNICs, mobile numbers and IBANs, write rupee amounts in words for cheques,
-        build WhatsApp chat links and clean whole lists at once. Nothing you type leaves this page.
+        Pakistan Developer Toolkit is a free, open-source set of browser tools for Pakistani data: validate CNICs, mobile numbers and IBANs,
+        write rupee amounts in words for cheques, build WhatsApp chat links and clean whole lists at once. Nothing you type leaves this page.
       </p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No data leaves your browser</li>
@@ -386,6 +463,63 @@
           <p>Rupee amounts the way invoices, cheques and receipts need them: lakh and crore grouping, Lac and Crore short form, and amounts in words.</p>
           <span class="more">View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
         </a>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-card">
+          <h2 id="about-title">About this tool</h2>
+          <p>
+            Pakistan Developer Toolkit is free and open source, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.
+            It is plain HTML, CSS and JavaScript modules with no server, no analytics, no cookies and no external requests,
+            so it keeps working offline once loaded. Only your light or dark theme choice is saved, in this browser.
+          </p>
+          <p>
+            Every rejected value comes with a plain-English reason, and each tool has its own link
+            (<code>#cnic</code>, <code>#mobile</code>, <code>#iban</code>, <code>#amount</code>, <code>#whatsapp</code>, <code>#bulk</code>).
+            The source code is on <a href="https://github.com/asimcreative/pk-dev-toolkit">GitHub</a> under the MIT License.
+          </p>
+        </div>
+        <div class="about-card">
+          <h2>What each tool does</h2>
+          <ul class="tool-list">
+            <li><strong>CNIC:</strong> checks the 13-digit format, adds the dashes and reads the gender digit.</li>
+            <li><strong>Mobile:</strong> turns <code>03001234567</code>, <code>+92 300 1234567</code> and similar into E.164, local and international forms.</li>
+            <li><strong>IBAN:</strong> validates a Pakistani IBAN with the mod-97 check and shows the bank code and account number.</li>
+            <li><strong>Amount:</strong> lakh and crore grouping, Lac and Crore short form, words and cheque wording.</li>
+            <li><strong>WhatsApp:</strong> builds a <code>wa.me</code> link with your message and a copyable HTML button.</li>
+            <li><strong>Bulk:</strong> checks a pasted list of numbers and CNICs, flags duplicates and exports a cleaned CSV.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap faq-section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How do I check if a CNIC number is valid?</h3>
+          <p>Paste it into the CNIC tool. A CNIC has 13 digits in the form <code>XXXXX-XXXXXXX-X</code>, with dashes in both places or neither, and the last digit is odd for men and even for women. This checks the format only; it cannot confirm that NADRA issued the number.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the correct format for a Pakistani mobile number?</h3>
+          <p>The Mobile tool accepts <code>03001234567</code>, <code>0300-1234567</code>, <code>+92 300 1234567</code>, <code>923001234567</code> and <code>00923001234567</code>, and returns E.164 (<code>+923001234567</code>), local (<code>0300-1234567</code>) and international forms.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I validate a Pakistani IBAN?</h3>
+          <p>A Pakistani IBAN is <code>PK</code>, two check digits, a four-letter bank code and 16 digits, 24 characters in all. The IBAN tool runs the ISO 13616 mod-97 check, so a single mistyped character is caught, and shows the bank name for common banks.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I write a rupee amount in words for a cheque?</h3>
+          <p>Type the amount in the Amount tool. It writes the words with Thousand, Lakh, Crore and Arab, for example "Rupees One Lakh Twenty-Five Thousand and Fifty Paisa Only" for 125000.50, with Pakistani grouping and a cheque preview.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my data safe, and is the toolkit free?</h3>
+          <p>Yes. It is free and open source under the MIT License, and nothing you type is sent anywhere: there is no server, no analytics, no cookies and no external requests.</p>
+        </div>
       </div>
     </section>
   </main>
