@@ -239,9 +239,8 @@ p {
 
 .wrap {
   width: 100%;
-  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 /* ---------- Header ---------- */
@@ -372,9 +371,9 @@ p {
 }
 
 .hero h1 {
-  max-width: 17ch;
+  max-width: 24ch;
   margin: 18px auto 0;
-  font-size: clamp(2rem, 5.4vw, 3.5rem);
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
   font-weight: 750;
   letter-spacing: -0.035em;
 }
@@ -986,6 +985,74 @@ fieldset {
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- About and FAQ ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.about-card {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.about-card h2 {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+}
+
+.about-card p,
+.tool-list {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+.tool-list {
+  padding-inline-start: 20px;
+}
+
+.tool-list li + li {
+  margin-top: 6px;
+}
+
+.about-card strong {
+  color: var(--text);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+
+.faq-item {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.faq-item p {
+  margin-top: 8px;
+  color: var(--text-muted);
 }
 
 .card {
