@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Bulk cleaner: a paste with more than 50,000 entries now says how many entries were left out, on the page and to screen readers. Before, everything past the limit was dropped from the results and the CSV without a word. `cleanList()` returns the count as `stats.skipped`.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

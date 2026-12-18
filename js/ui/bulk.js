@@ -1,4 +1,4 @@
-import { bulkToCsv, cleanList, splitEntries } from '../lib/bulk.js';
+import { MAX_ENTRIES, bulkToCsv, cleanList, splitEntries } from '../lib/bulk.js';
 import { copyText, createAnnouncer, debounce, el, icon, renderEmpty, showToast } from './dom.js';
 import { bindExamples } from './tool.js';
 
@@ -193,6 +193,9 @@ export function initBulk() {
         stat('Invalid', stats.invalid, stats.invalid ? 'is-bad' : ''),
         stat('Duplicates', stats.duplicates),
       ),
+      stats.skipped > 0
+        ? el('p', { class: 'hint', text: `Only the first ${MAX_ENTRIES.toLocaleString('en-US')} entries were checked. ${stats.skipped.toLocaleString('en-US')} more were left out of the results and the CSV.` })
+        : null,
       actions,
       previewTable(rows),
       rows.length > PREVIEW_ROWS
@@ -202,7 +205,10 @@ export function initBulk() {
 
     result.replaceChildren(...children.filter((child) => child !== null));
 
-    announce(`${stats.total} entries: ${stats.valid} valid, ${stats.invalid} invalid, ${stats.duplicates} duplicates.`);
+    announce(
+      `${stats.total} entries: ${stats.valid} valid, ${stats.invalid} invalid, ${stats.duplicates} duplicates.` +
+        (stats.skipped > 0 ? ` ${stats.skipped} more over the ${MAX_ENTRIES} limit were not checked.` : ''),
+    );
   };
 
   const later = debounce(update, 150);

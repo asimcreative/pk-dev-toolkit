@@ -21,7 +21,8 @@ import { digitsOnly } from './text.js';
 /**
  * @typedef {object} BulkResult
  * @property {BulkRow[]} rows  Every entry, in input order
- * @property {{ total: number, valid: number, invalid: number, duplicates: number, mobile: number, cnic: number }} stats
+ * @property {{ total: number, valid: number, invalid: number, duplicates: number, mobile: number, cnic: number, skipped: number }} stats
+ *   `skipped` counts entries past MAX_ENTRIES that were not checked.
  */
 
 export const CSV_HEADERS = Object.freeze(['line', 'input', 'type', 'status', 'value', 'gender', 'note']);
@@ -74,10 +75,11 @@ export function detectType(entry) {
  * @returns {BulkResult}
  */
 export function cleanList(text, { mode = 'auto', mobileFormat = 'e164' } = {}) {
-  const entries = splitEntries(text).slice(0, MAX_ENTRIES);
+  const all = splitEntries(text);
+  const entries = all.slice(0, MAX_ENTRIES);
   /** @type {Map<string, number>} */
   const seen = new Map();
-  const stats = { total: entries.length, valid: 0, invalid: 0, duplicates: 0, mobile: 0, cnic: 0 };
+  const stats = { total: entries.length, valid: 0, invalid: 0, duplicates: 0, mobile: 0, cnic: 0, skipped: all.length - entries.length };
 
   const rows = entries.map((input, index) => {
     const line = index + 1;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bulkToCsv, cleanList, detectType, splitEntries } from '../js/lib/bulk.js';
+import { MAX_ENTRIES, bulkToCsv, cleanList, detectType, splitEntries } from '../js/lib/bulk.js';
 
 test('splitEntries handles lines, commas, semicolons, tabs and pipes', () => {
   assert.deepEqual(splitEntries('0300 1234567\r\n\n 35202-1234567-1 ,0321-7654321;a\tb|c '), [
@@ -33,7 +33,7 @@ test('cleanList validates, formats and counts', () => {
     ['0300-1234567', '35202-1234567-4', '+92 300 1234567', '021-35123456', 'banana', '3520212345671'].join('\n'),
   );
 
-  assert.deepEqual(stats, { total: 6, valid: 4, invalid: 2, duplicates: 1, mobile: 2, cnic: 2 });
+  assert.deepEqual(stats, { total: 6, valid: 4, invalid: 2, duplicates: 1, mobile: 2, cnic: 2, skipped: 0 });
 
   assert.deepEqual(rows[0], {
     line: 1,
@@ -90,4 +90,13 @@ test('bulkToCsv filters invalid rows and duplicates on request', () => {
       '',
     ].join('\r\n'),
   );
+});
+
+test('cleanList reports entries past the limit instead of dropping them silently', () => {
+  const text = Array.from({ length: MAX_ENTRIES + 3 }, () => '0300-1234567').join('\n');
+  const { rows, stats } = cleanList(text);
+
+  assert.equal(rows.length, MAX_ENTRIES);
+  assert.equal(stats.total, MAX_ENTRIES);
+  assert.equal(stats.skipped, 3);
 });
