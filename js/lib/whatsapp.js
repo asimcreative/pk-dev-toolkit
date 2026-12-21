@@ -5,6 +5,12 @@ import { toInputString, trim } from './text.js';
 const INTERNATIONAL = /^(?:\+|00)([1-9]\d{6,14})$/;
 
 /**
+ * The "(0)" in "+44 (0)7700 900123": the digit to dial inside the country
+ * only. It is not part of the international number.
+ */
+const TRUNK_ZERO = /^((?:\+|00)[\d\s.-]+)\(0\)/;
+
+/**
  * @typedef {object} WhatsAppLink
  * @property {boolean} ok
  * @property {string | null} url      https://wa.me/923001234567?text=...
@@ -18,6 +24,7 @@ const INTERNATIONAL = /^(?:\+|00)([1-9]\d{6,14})$/;
  *
  * - Pakistani mobiles in any common form become 92XXXXXXXXXX.
  * - Other countries work when written with + or 00 and the country code.
+ * - A "(0)" after the country code is left out, as in "+44 (0)7700 900123".
  * - An empty number gives a share link (https://wa.me/?text=...), which
  *   lets the sender pick the chat.
  *
@@ -28,7 +35,7 @@ const INTERNATIONAL = /^(?:\+|00)([1-9]\d{6,14})$/;
  * @returns {WhatsAppLink}
  */
 export function buildWhatsAppLink({ phone = '', message = '' } = {}) {
-  const number = trim(toInputString(phone) ?? '');
+  const number = trim(toInputString(phone) ?? '').replace(TRUNK_ZERO, '$1');
   const text = typeof message === 'string' ? message : '';
   const query = text.trim() === '' ? '' : `?text=${encodeURIComponent(text)}`;
 
