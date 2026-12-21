@@ -28,6 +28,21 @@ test('detectType tells CNICs and mobiles apart', () => {
   assert.equal(detectType('hello'), 'unknown');
 });
 
+test('cleanList removes what copying adds to a number', () => {
+  const { rows, stats } = cleanList(
+    [
+      '\u202A+92 300 1234567\u202C', // direction marks, as copied from a chat or contact card
+      '0321\u00A07654321', // non-breaking space
+      '35202\u20131234567\u20131', // en dashes
+      '\u200B4210112345678', // zero-width space
+    ].join('\n'),
+  );
+
+  assert.deepEqual(rows.map((row) => row.value), ['+923001234567', '+923217654321', '35202-1234567-1', '42101-1234567-8']);
+  assert.equal(stats.invalid, 0);
+  assert.equal(rows[0].input, '\u202A+92 300 1234567\u202C');
+});
+
 test('cleanList validates, formats and counts', () => {
   const { rows, stats } = cleanList(
     ['0300-1234567', '35202-1234567-4', '+92 300 1234567', '021-35123456', 'banana', '3520212345671'].join('\n'),

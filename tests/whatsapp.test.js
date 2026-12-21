@@ -49,6 +49,11 @@ test('a "(0)" after the country code is not part of the number', () => {
   assert.equal(buildWhatsAppLink({ phone: '+39 06 1234 5678' }).url, 'https://wa.me/390612345678');
 });
 
+test('hidden characters from copying do not break the number', () => {
+  assert.equal(buildWhatsAppLink({ phone: '\u202A+44 7700 900123\u202C' }).url, 'https://wa.me/447700900123');
+  assert.equal(buildWhatsAppLink({ phone: '0300\u00A01234567' }).url, 'https://wa.me/923001234567');
+});
+
 test('invalid +92 numbers are not passed through as international', () => {
   const link = buildWhatsAppLink({ phone: '+92 21 35123456' });
   assert.equal(link.ok, false);
