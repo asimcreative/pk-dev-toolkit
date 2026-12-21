@@ -1,5 +1,5 @@
 import { normalizeMobile, stripSeparators } from './mobile.js';
-import { toInputString, trim } from './text.js';
+import { cleanPasted, toInputString, trim } from './text.js';
 
 /** E.164 allows at most 15 digits including the country code. */
 const INTERNATIONAL = /^(?:\+|00)([1-9]\d{6,14})$/;
@@ -35,7 +35,7 @@ const TRUNK_ZERO = /^((?:\+|00)[\d\s.-]+)\(0\)/;
  * @returns {WhatsAppLink}
  */
 export function buildWhatsAppLink({ phone = '', message = '' } = {}) {
-  const number = trim(toInputString(phone) ?? '').replace(TRUNK_ZERO, '$1');
+  const number = trim(cleanPasted(toInputString(phone) ?? '')).replace(TRUNK_ZERO, '$1');
   const text = typeof message === 'string' ? message : '';
   const query = text.trim() === '' ? '' : `?text=${encodeURIComponent(text)}`;
 

@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Bulk cleaner: a paste with more than 50,000 entries now says how many entries were left out, on the page and to screen readers. Before, everything past the limit was dropped from the results and the CSV without a word. `cleanList()` returns the count as `stats.skipped`.
 - WhatsApp links: a number written with the trunk zero, such as `+44 (0)7700 900123`, kept the zero and gave a link to a number that does not exist (`wa.me/4407700900123`). The `(0)` is now left out, and `+92 (0)300 1234567` works too.
+- Numbers copied from WhatsApp, a PDF or Word often carry characters you cannot see (direction marks, zero-width or non-breaking spaces) or long dashes. The bulk cleaner and the WhatsApp tool rejected them; they now remove them. The single validators still apply the same rules as the companion packages, but the reason names the hidden character instead of asking for "digits only".
 
 ## 1.0.0 - 2026-12-16
 

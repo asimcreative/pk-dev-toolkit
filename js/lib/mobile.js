@@ -1,4 +1,4 @@
-import { digitsOnly, plural, toInputString, trim } from './text.js';
+import { digitsOnly, explainPasted, plural, toInputString, trim } from './text.js';
 
 /** Separators people type: ASCII whitespace, dashes, brackets and dots. */
 const SEPARATORS = /[ \t\n\x0B\f\r\-().]+/g;
@@ -132,7 +132,7 @@ export function inspectMobile(value) {
     };
   }
 
-  result.reason = explainInvalid(stripSeparators(raw));
+  result.reason = explainPasted(raw) ?? explainInvalid(stripSeparators(raw));
   return result;
 }
 

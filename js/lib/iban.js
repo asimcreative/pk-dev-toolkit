@@ -1,4 +1,4 @@
-import { ASCII_WHITESPACE, asciiUpper, plural } from './text.js';
+import { ASCII_WHITESPACE, asciiUpper, explainPasted, plural } from './text.js';
 
 /** PK, 2 check digits, a 4-letter bank code and a 16-digit account number. */
 export const IBAN_PATTERN = /^PK\d{2}[A-Z]{4}\d{16}$/;
@@ -174,7 +174,7 @@ export function inspectIban(value) {
   }
 
   if (!IBAN_PATTERN.test(compact)) {
-    result.reason = explainShape(compact);
+    result.reason = explainPasted(compact) ?? explainShape(compact);
     return result;
   }
 

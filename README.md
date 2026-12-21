@@ -21,7 +21,7 @@ Nothing you type leaves the page. There is no server, no analytics, no cookies a
 | **IBAN** | Validates a Pakistani IBAN with the ISO 13616 mod-97 check, shows the bank code (with the bank name for common banks), the account number and the IBAN in groups of four. |
 | **Amount** | South Asian grouping (`1,23,45,678.50`), short form (`12.5 Lac`, `2.3 Crore`), amount in words using Thousand, Lakh, Crore and Arab, and cheque wording (`Rupees ... Only`) with a small cheque preview. |
 | **WhatsApp** | Builds a `https://wa.me/<digits>?text=<message>` link with the message URL-encoded (a `(0)` as in `+44 (0)7700 900123` is left out of the number), a copyable HTML button and a chat-style preview of the message. No QR code service is used. |
-| **Bulk** | Paste a list of mobile numbers and CNICs (one per line, or separated by commas, semicolons, tabs or pipes). Each entry is detected, validated and normalised, duplicates are flagged, and you can download or copy a cleaned CSV. |
+| **Bulk** | Paste a list of mobile numbers and CNICs (one per line, or separated by commas, semicolons, tabs or pipes). Each entry is detected, validated and normalised (hidden characters and long dashes that copying adds are removed first), duplicates are flagged, and you can download or copy a cleaned CSV. |
 
 Every rejected value comes with a plain-English reason, such as "A CNIC has 13 digits; this has 12 digits." or "The check digits do not match the rest of the IBAN, so a character is probably mistyped."
 

@@ -1,4 +1,4 @@
-import { digitsOnly, plural, toInputString, trim } from './text.js';
+import { digitsOnly, explainPasted, plural, toInputString, trim } from './text.js';
 
 /**
  * 13 digits as XXXXX-XXXXXXX-X. Dashes are optional, but when used they must
@@ -104,7 +104,7 @@ export function inspectCnic(value) {
     };
   }
 
-  result.reason = explainInvalid(input);
+  result.reason = explainPasted(input) ?? explainInvalid(input);
   return result;
 }
 

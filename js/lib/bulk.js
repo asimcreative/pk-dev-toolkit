@@ -1,7 +1,7 @@
 import { inspectCnic } from './cnic.js';
 import { toCsv } from './csv.js';
 import { formatMobile, inspectMobile, stripSeparators } from './mobile.js';
-import { digitsOnly } from './text.js';
+import { cleanPasted, digitsOnly } from './text.js';
 
 /** @typedef {'auto' | 'mobile' | 'cnic'} BulkMode */
 /** @typedef {import('./mobile.js').MobileFormat} MobileFormat */
@@ -83,20 +83,21 @@ export function cleanList(text, { mode = 'auto', mobileFormat = 'e164' } = {}) {
 
   const rows = entries.map((input, index) => {
     const line = index + 1;
-    const type = mode === 'auto' ? detectType(input) : mode;
+    const value = cleanPasted(input).trim();
+    const type = mode === 'auto' ? detectType(value) : mode;
     /** @type {BulkRow} */
     const row = { line, input, type, valid: false, value: '', gender: '', note: '', duplicate: false };
 
     if (type === 'cnic') {
-      const result = inspectCnic(input);
+      const result = inspectCnic(value);
       row.valid = result.valid;
       row.value = result.formatted ?? '';
       row.gender = result.gender ?? '';
       row.note = result.reason ?? '';
     } else if (type === 'mobile') {
-      const result = inspectMobile(input);
+      const result = inspectMobile(value);
       row.valid = result.valid;
-      row.value = result.valid ? /** @type {string} */ (formatMobile(input, mobileFormat)) : '';
+      row.value = result.valid ? /** @type {string} */ (formatMobile(value, mobileFormat)) : '';
       row.note = result.reason ?? '';
     } else {
       row.note = 'Not recognised as a CNIC or a mobile number.';
