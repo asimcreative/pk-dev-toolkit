@@ -1,6 +1,6 @@
 {
   "name": "pk-dev-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validate CNICs, mobile numbers and IBANs, format rupee amounts for cheques, build WhatsApp links and clean bulk lists. Runs entirely in the browser.",
   "type": "module",
   "private": true,
