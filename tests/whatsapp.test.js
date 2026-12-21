@@ -41,6 +41,14 @@ test('international numbers need + or 00', () => {
   assert.equal(buildWhatsAppLink({ phone: '447700900123' }).ok, false);
 });
 
+test('a "(0)" after the country code is not part of the number', () => {
+  assert.equal(buildWhatsAppLink({ phone: '+44 (0)7700 900123' }).url, 'https://wa.me/447700900123');
+  assert.equal(buildWhatsAppLink({ phone: '0044 (0) 7700 900123' }).url, 'https://wa.me/447700900123');
+  assert.equal(buildWhatsAppLink({ phone: '+92 (0)300 1234567' }).url, 'https://wa.me/923001234567');
+  // Any other zero is a digit of the number, as in an Italian landline.
+  assert.equal(buildWhatsAppLink({ phone: '+39 06 1234 5678' }).url, 'https://wa.me/390612345678');
+});
+
 test('invalid +92 numbers are not passed through as international', () => {
   const link = buildWhatsAppLink({ phone: '+92 21 35123456' });
   assert.equal(link.ok, false);

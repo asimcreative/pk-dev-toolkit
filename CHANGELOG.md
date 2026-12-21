@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Bulk cleaner: a paste with more than 50,000 entries now says how many entries were left out, on the page and to screen readers. Before, everything past the limit was dropped from the results and the CSV without a word. `cleanList()` returns the count as `stats.skipped`.
+- WhatsApp links: a number written with the trunk zero, such as `+44 (0)7700 900123`, kept the zero and gave a link to a number that does not exist (`wa.me/4407700900123`). The `(0)` is now left out, and `+92 (0)300 1234567` works too.
 
 ## 1.0.0 - 2026-12-16
 
