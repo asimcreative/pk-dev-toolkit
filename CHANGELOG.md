@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Bulk cleaner: entries separated by the Arabic comma `،` or semicolon `؛` (typed on an Urdu keyboard) and by Unicode line or paragraph separators were read as one entry and rejected. They now split like commas and line breaks.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed

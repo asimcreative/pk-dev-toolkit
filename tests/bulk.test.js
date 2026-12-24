@@ -14,6 +14,16 @@ test('splitEntries handles lines, commas, semicolons, tabs and pipes', () => {
   assert.deepEqual(splitEntries('  \n , ; '), []);
 });
 
+test('splitEntries also splits on the Arabic comma and semicolon and on Unicode line separators', () => {
+  assert.deepEqual(splitEntries('0300 1234567، 0321 7654321؛0333 1112223\u20280345 1234567\u2029'), [
+    '0300 1234567',
+    '0321 7654321',
+    '0333 1112223',
+    '0345 1234567',
+  ]);
+  assert.equal(cleanList('0300 1234567، 0321 7654321').stats.valid, 2);
+});
+
 test('detectType tells CNICs and mobiles apart', () => {
   assert.equal(detectType('35202-1234567-1'), 'cnic');
   assert.equal(detectType('3520212345671'), 'cnic');

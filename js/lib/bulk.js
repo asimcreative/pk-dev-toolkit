@@ -32,16 +32,18 @@ export const MAX_ENTRIES = 50000;
 
 /**
  * Splits pasted text into entries: one per line, and lines are also split
- * on commas, semicolons, tabs and pipes, so a column copied from a
- * spreadsheet or a comma-separated list both work. Spaces are kept because
- * people write numbers like "0300 1234567".
+ * on commas, semicolons, tabs and pipes (including the Arabic comma ، and
+ * semicolon ؛ used when typing Urdu, and Unicode line and paragraph
+ * separators), so a column copied from a spreadsheet or a comma-separated
+ * list both work. Spaces are kept because people write numbers like
+ * "0300 1234567".
  *
  * @param {string} text
  * @returns {string[]}
  */
 export function splitEntries(text) {
   return String(text)
-    .split(/[\r\n,;\t|]+/)
+    .split(/[\r\n,;\t|\u060C\u061B\u2028\u2029]+/)
     .map((entry) => entry.trim())
     .filter((entry) => entry !== '');
 }
